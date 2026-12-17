@@ -1,4 +1,4 @@
-# snarkunsat
+# SnarkUnsat
 
 This implementation accompanies the paper: SNARKUNSAT: Verifiable UNSAT at Scale (A. Karthikeyan, K.S. Meel, A. Hithnawi).
 
