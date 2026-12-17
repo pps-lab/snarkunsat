@@ -1,0 +1,11 @@
+[package]
+name = "lrup-shard"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lrup-core = { workspace = true }
+lrup-air = { workspace = true }
+
+[dev-dependencies]
+lrup-trace = { workspace = true }

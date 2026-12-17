@@ -1,0 +1,8 @@
+[package]
+name = "lrup-trace"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lrup-core = { workspace = true }
+lrup-air = { workspace = true }

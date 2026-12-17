@@ -1,0 +1,6 @@
+# Pins the Rust toolchain for both workspaces (lrup/ and zk-optimized-lrup/).
+# rustup reads this file from any directory below it and installs the toolchain
+# on first use, so a plain `cargo build` works whatever your default toolchain is.
+# Plonky3 0.6.3 needs rustc 1.91 or newer (`p3-util` uses `maybe_uninit_slice`).
+[toolchain]
+channel = "1.95.0"

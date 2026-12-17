@@ -1,0 +1,20 @@
+# Fails if the pinned Plonky3 stack drifts: p3-* versions in the lockfiles and
+# manifests, or the Plonky3-recursion submodule commit (recursive/).
+# No build: the check reads files and the git index only.
+name: pins
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-pins:
+    runs-on: ubuntu-latest
+    steps:
+      # Submodules are not checked out: the gitlink is read from the index.
+      - uses: actions/checkout@v4
+      - name: Check version pins
+        run: sh recursive/lrup/scripts/check-pins.sh

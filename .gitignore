@@ -1,0 +1,16 @@
+# Rust build output (every Cargo workspace: sharded/lrup, sharded/zk-optimized-lrup,
+# recursive/lrup, recursive/recursion-zk/lrup-recursion).
+target/
+
+# Vendored crates are patches, not workspace members; their standalone test
+# runs write a lockfile that is not part of the build.
+**/vendor/*/Cargo.lock
+
+# Lean build output is ignored by sharded/lean/.gitignore.
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store

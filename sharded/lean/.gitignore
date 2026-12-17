@@ -1,0 +1,12 @@
+# The build directory is gigabytes (Mathlib cache + oleans).
+# Letting it into the repo is the single most common release hazard.
+/.lake/
+/build/
+*.olean
+*.olean.tmp
+.DS_Store
+
+# Scratch files, e.g. a two-line module that imports one declaration and runs
+# '#print axioms' on it.
+/scratch/
+/.lake.lock

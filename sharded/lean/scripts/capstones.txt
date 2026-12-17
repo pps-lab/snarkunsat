@@ -1,0 +1,5 @@
+# The headlines of the `Soundness` library, one per line.
+# `scripts/handoff-check.sh <name>` asks Lean for the axiom profile of one of them.
+# The verifier headlines (`Verifier/V4/Spec/`) print their axioms during `lake build`.
+Soundness.V4.Model.main_theorem_sharded
+Soundness.V4.Private.main_theorem_private

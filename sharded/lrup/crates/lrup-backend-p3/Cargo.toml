@@ -1,0 +1,37 @@
+[package]
+name = "lrup-backend-p3"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lrup-core = { workspace = true }
+lrup-air = { workspace = true }
+lrup-trace = { workspace = true }
+lrup-shard = { workspace = true }
+
+p3-air = { workspace = true }
+p3-baby-bear = { workspace = true }
+p3-goldilocks = { workspace = true }
+p3-batch-stark = { workspace = true }
+p3-challenger = { workspace = true }
+p3-commit = { workspace = true }
+p3-dft = { workspace = true }
+p3-field = { workspace = true }
+p3-fri = { workspace = true }
+p3-lookup = { workspace = true }
+p3-matrix = { workspace = true }
+p3-merkle-tree = { workspace = true }
+p3-symmetric = { workspace = true }
+p3-uni-stark = { workspace = true }
+
+rand = { workspace = true }
+serde = { workspace = true }
+bincode = { workspace = true }
+
+[features]
+# Test-only MMCS hooks (src/test_hooks.rs). Enabled for this crate's own
+# tests through the self dev-dependency below; inert unless a test arms it.
+test-hooks = []
+
+[dev-dependencies]
+lrup-backend-p3 = { path = ".", features = ["test-hooks"] }

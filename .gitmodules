@@ -1,0 +1,4 @@
+[submodule "recursive/recursion-zk/Plonky3-recursion"]
+	path = recursive/recursion-zk/Plonky3-recursion
+	url = https://github.com/The-Ashwin-Karthikeyan/Plonky3-recursion.git
+	branch = starkunsat

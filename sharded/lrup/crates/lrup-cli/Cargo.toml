@@ -1,0 +1,18 @@
+[package]
+name = "lrup-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "starkunsat"
+path = "src/main.rs"
+
+[[bin]]
+name = "lrup-dump"
+path = "src/dump.rs"
+
+[dependencies]
+lrup-core = { workspace = true }
+lrup-trace = { workspace = true }
+lrup-backend-p3 = { workspace = true }
+lrup-shard = { workspace = true }

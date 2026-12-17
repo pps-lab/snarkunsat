@@ -1,0 +1,83 @@
+# lrup-recursion: recursive proofs of sharded starkunsat certificates.
+# Its own workspace and lockfile: build and test
+# with --locked, and never run `cargo update`.
+#
+# Every p3-* requirement is exact (=0.9.0-rc.2); `lrup/scripts/check-pins.sh`
+# checks this manifest and Cargo.lock.
+
+[package]
+name = "lrup-recursion"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# A workspace of its own, so neither lrup/ nor Plonky3-recursion/ claims it.
+[workspace]
+
+[features]
+default = ["parallel"]
+# Multi-threaded circuit execution and proving (circuit-prover, Poseidon2 AIR,
+# p3-maybe-rayon). The fork's own tests build without it.
+parallel = ["p3-recursion/parallel", "p3-circuit-prover/parallel", "p3-circuit/parallel"]
+
+[[bin]]
+name = "lrup-recursion"
+path = "src/bin/lrup-recursion.rs"
+
+[dependencies]
+# lrup (inner prover), by path; it is not a member of this workspace, so its
+# own [workspace.dependencies] still apply to it.
+lrup-air        = { path = "../../lrup/crates/lrup-air" }
+lrup-backend-p3 = { path = "../../lrup/crates/lrup-backend-p3" }
+lrup-core       = { path = "../../lrup/crates/lrup-core" }
+lrup-shard      = { path = "../../lrup/crates/lrup-shard" }
+lrup-trace      = { path = "../../lrup/crates/lrup-trace" }
+
+# Plonky3-recursion fork, by path into the pinned submodule.
+p3-circuit         = { path = "../Plonky3-recursion/circuit" }
+p3-circuit-prover  = { path = "../Plonky3-recursion/circuit-prover" }
+p3-recursion       = { path = "../Plonky3-recursion/recursion" }
+
+# Plonky3, pinned exactly.
+p3-air         = "=0.9.0-rc.2"
+p3-batch-stark = "=0.9.0-rc.2"
+p3-challenger  = "=0.9.0-rc.2"
+p3-commit      = "=0.9.0-rc.2"
+p3-dft         = "=0.9.0-rc.2"
+p3-field       = "=0.9.0-rc.2"
+p3-fri         = "=0.9.0-rc.2"
+p3-goldilocks  = "=0.9.0-rc.2"
+p3-lookup      = "=0.9.0-rc.2"
+p3-matrix      = "=0.9.0-rc.2"
+p3-merkle-tree = "=0.9.0-rc.2"
+p3-symmetric   = "=0.9.0-rc.2"
+p3-uni-stark   = "=0.9.0-rc.2"
+
+# OS entropy for the outer hiding wrap (`src/outer_zk.rs`): the fork's salted hiding config
+# (`goldilocks_d3_w12_zk`) takes the caller's OS generator, `rand::rngs::SysRng`.
+rand ={ version = "0.10", default-features = false, features = ["sys_rng"] }
+
+# The streaming pipeline's checkpoints (`src/checkpoint.rs`) and the output proof file
+# (`src/proof_file.rs`): bincode 1 (as lrup's certificates)
+# over serde, and BLAKE3 for the digest binding a checkpoint to its input proof and run.
+serde   = { version = "1", features = ["derive"] }
+bincode = "1.3"
+blake3  = "1"
+
+# The allocator the pipeline's binary should install (`pipeline` docs): it returns freed pages
+# promptly, so the shard prover's traces and LDEs are gone before leaf proving. Same
+# version as the fork's examples; the library itself installs no global allocator.
+mimalloc = { version = "0.1.52", default-features = false }
+# `mi_collect`, to hand freed pages back between pipeline stages (the fork enables the same
+# feature), run on every Rayon worker.
+libmimalloc-sys = { version = "0.1.49", default-features = false, features = ["extended"] }
+rayon = "1"
+
+[profile.dev]
+opt-level = 2
+
+# lrup's fork of p3-batch-stark 0.9.0-rc.2 (shared-challenge sharding;
+# lrup/vendor/p3-batch-stark/FORK.md), patched in exactly as lrup/Cargo.toml
+# does, so lrup and Plonky3-recursion compile against the same crate.
+[patch.crates-io]
+p3-batch-stark = { path = "../../lrup/vendor/p3-batch-stark" }

@@ -1,0 +1,61 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+# The vendored p3-batch-stark fork is a patch, not a member: it keeps its
+# own upstream test suite and dev-dependencies.
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+# internal
+lrup-core       = { path = "crates/lrup-core" }
+lrup-trace      = { path = "crates/lrup-trace" }
+lrup-air        = { path = "crates/lrup-air" }
+lrup-backend-p3 = { path = "crates/lrup-backend-p3" }
+lrup-aggregate  = { path = "crates/lrup-aggregate" }
+lrup-shard      = { path = "crates/lrup-shard" }
+lrup-cli        = { path = "crates/lrup-cli" }
+
+# Plonky3
+p3-air = "0.6.3"
+p3-field = "0.6.3"
+p3-matrix = "0.6.3"
+p3-baby-bear = "0.6.3"
+p3-goldilocks = "0.6.3"
+p3-batch-stark = { version = "0.6.3", features = ["parallel"] }
+p3-uni-stark = { version = "0.6.3", features = ["parallel"] }
+p3-lookup = { version = "0.6.3", features = ["parallel"] }
+p3-challenger = "0.6.3"
+p3-commit = "0.6.3"
+p3-dft = { version = "0.6.3", features = ["parallel"] }
+p3-fri = "0.6.3"
+p3-merkle-tree = "0.6.3"
+p3-symmetric = "0.6.3"
+p3-util = "0.6.3"
+rand           = { version = "0.10", features = ["sys_rng"] }
+serde          = { version = "1", features = ["derive"] }
+bincode        = "1"
+
+[profile.dev]
+opt-level = 2
+
+# Maximum-performance build for benchmarking/calibration. Pair it with
+# RUSTFLAGS="-C target-cpu=native": p3-baby-bear selects its AVX-512 field
+# kernels purely from `target_feature`, so without that flag the generic
+# path is used. Output lands in target/optimized/. Not portable across CPUs.
+#   RUSTFLAGS="-C target-cpu=native" cargo build --profile optimized --locked -p lrup-cli
+[profile.optimized]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = "symbols"
+
+# Fork of p3-batch-stark 0.6.3 adding shared-challenge (sharded) proving.
+# See vendor/p3-batch-stark/FORK.md.
+[patch.crates-io]
+p3-batch-stark = { path = "vendor/p3-batch-stark" }

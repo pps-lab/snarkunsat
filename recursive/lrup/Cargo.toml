@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+# The vendored p3-batch-stark fork is a patch, not a member: it keeps its
+# own upstream test suite and dev-dependencies.
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+# internal
+lrup-core       = { path = "crates/lrup-core" }
+lrup-trace      = { path = "crates/lrup-trace" }
+lrup-air        = { path = "crates/lrup-air" }
+lrup-backend-p3 = { path = "crates/lrup-backend-p3" }
+lrup-aggregate  = { path = "crates/lrup-aggregate" }
+lrup-shard      = { path = "crates/lrup-shard" }
+lrup-cli        = { path = "crates/lrup-cli" }
+
+# Plonky3
+p3-air = "=0.9.0-rc.2"
+p3-field = "=0.9.0-rc.2"
+p3-matrix = "=0.9.0-rc.2"
+p3-baby-bear = "=0.9.0-rc.2"
+p3-goldilocks = "=0.9.0-rc.2"
+p3-batch-stark = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-uni-stark = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-lookup = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-challenger = "=0.9.0-rc.2"
+p3-commit = "=0.9.0-rc.2"
+p3-dft = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-fri = "=0.9.0-rc.2"
+p3-merkle-tree = "=0.9.0-rc.2"
+p3-symmetric = "=0.9.0-rc.2"
+p3-util = "=0.9.0-rc.2"
+rand           = { version = "0.10", features = ["sys_rng"] }
+serde          = { version = "1", features = ["derive"] }
+bincode        = "1"
+
+[profile.dev]
+opt-level = 2
+
+# Fork of p3-batch-stark 0.9.0-rc.2 adding shared-challenge (sharded) proving.
+# See vendor/p3-batch-stark/FORK.md.
+[patch.crates-io]
+p3-batch-stark = { path = "vendor/p3-batch-stark" }
